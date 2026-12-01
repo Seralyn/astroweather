@@ -1,0 +1,10 @@
+# [2026] Netlify config so this Create React App builds and deploys as-is.
+[build]
+  command = "npm run build"
+  publish = "build"
+
+  [build.environment]
+    NODE_VERSION = "22"
+    # CRA treats lint warnings as errors when CI=true (Netlify sets it);
+    # keep warnings as warnings.
+    CI = "false"

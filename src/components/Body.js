@@ -1,6 +1,6 @@
 import React from "react";
 import axios from "axios";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import sun from "../img/sunny-day.png";
 import celsius from "../img/celsius.png";
 import cloud from "../img/cloud.png";
@@ -23,31 +23,45 @@ const Body = (props) => {
     const [astroWeatherData, setAstroWeatherData] = useState("");
     // const [forecastWeatherData, setForecastWeatherData] = useState("");
 
-    const baseURLCurrent =
-        "https://api.weatherapi.com/v1/current.json?key=a19d19d5317a40198b762206222204&q=" +
-        props.cityName +
-        "&aqi=no";
+    // [2026 deploy fix] The requests used to run on every render, and each
+    // response re-rendered the component, so one search fired thousands of
+    // requests. Running them in useEffect means once per searched city.
+    // The API key can be overridden with the REACT_APP_WEATHERAPI_KEY
+    // environment variable (set it in Netlify) without touching this file.
+    const apiKey =
+        process.env.REACT_APP_WEATHERAPI_KEY || "a19d19d5317a40198b762206222204";
 
-    const baseURLAstro =
-        "https://api.weatherapi.com/v1/astronomy.json?key=a19d19d5317a40198b762206222204&q=" +
-        props.cityName;
+    useEffect(() => {
+        if (!props.cityName) return;
 
-    const baseURLForecast =
-        "https://api.weatherapi.com/v1/forecast.json?key=a19d19d5317a40198b762206222204&q=" +
-        props.cityName +
-        "&days=5&aqi=no&alerts=no";
+        const baseURLCurrent =
+            "https://api.weatherapi.com/v1/current.json?key=" +
+            apiKey +
+            "&q=" +
+            props.cityName +
+            "&aqi=no";
 
-    if (props.cityName) {
+        const baseURLAstro =
+            "https://api.weatherapi.com/v1/astronomy.json?key=" +
+            apiKey +
+            "&q=" +
+            props.cityName;
+
+        // const baseURLForecast =
+        //     "https://api.weatherapi.com/v1/forecast.json?key=" +
+        //     apiKey +
+        //     "&q=" +
+        //     props.cityName +
+        //     "&days=5&aqi=no&alerts=no";
+
         axios.get(baseURLCurrent).then((resp) => {
             setcurrentWeatherData(resp.data);
         });
-    }
 
-    if (props.cityName) {
         axios.get(baseURLAstro).then((resp) => {
             setAstroWeatherData(resp.data);
         });
-    }
+    }, [props.cityName, apiKey]);
 
     return (
         <div>

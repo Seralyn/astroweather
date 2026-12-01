@@ -1,3 +1,9 @@
+> **About this branch (`netlify-deploy`, added 2026):** `main` is kept exactly as it was
+> hand-written in 2022–23. This branch only makes it deployable: a `netlify.toml`, a synced
+> `package-lock.json`, and a fix in `src/components/Body.js` so the weather requests run once
+> per search (in `useEffect`) instead of on every render. The weatherapi.com key can be
+> replaced by setting `REACT_APP_WEATHERAPI_KEY` in Netlify's environment variables.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
